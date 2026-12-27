@@ -1,0 +1,1312 @@
+/* ==========================================================================
+   MacOffice Studio — Authentic Microsoft Office for Mac Fluent UI Theme
+   ========================================================================== */
+
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  --font-doc: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Calibri", "Helvetica Neue", sans-serif;
+
+  /* App Brand Accents */
+  --accent-hub: #2b579a;
+  --accent-word: #185abd;
+  --accent-word-hover: #104a9e;
+  --accent-word-soft: #e8f0fe;
+
+  --accent-excel: #107c41;
+  --accent-excel-hover: #0b5e31;
+  --accent-excel-soft: #e6f4ea;
+
+  --accent-ppt: #c43e1c;
+  --accent-ppt-hover: #a43215;
+  --accent-ppt-soft: #fce8e3;
+
+  --accent-current: var(--accent-word);
+  --accent-current-hover: var(--accent-word-hover);
+  --accent-current-soft: var(--accent-word-soft);
+
+  /* Light Theme Surfaces (Office for Mac Sonoma/Sequoia Fluent) */
+  --bg-titlebar: #185abd;
+  --bg-ribbon: #f5f5f5;
+  --bg-ribbon-tabs: #f0f0f0;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #fafafa;
+  --bg-canvas: #e8e8e8;
+  --bg-hover: rgba(0, 0, 0, 0.06);
+  --bg-active: rgba(0, 0, 0, 0.11);
+  --bg-input: #ffffff;
+  --bg-statusbar: #f3f2f1;
+
+  --border-subtle: #e1dfdd;
+  --border-strong: #c8c6c4;
+  --text-primary: #201f1e;
+  --text-secondary: #605e5c;
+  --text-muted: #8a8886;
+  --shadow-page: 0 2px 12px rgba(0, 0, 0, 0.14), 0 0 1px rgba(0, 0, 0, 0.12);
+  --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.16), 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg-ribbon: #252526;
+  --bg-ribbon-tabs: #1e1e1e;
+  --bg-surface: #2d2d30;
+  --bg-surface-alt: #252526;
+  --bg-canvas: #161617;
+  --bg-hover: rgba(255, 255, 255, 0.09);
+  --bg-active: rgba(255, 255, 255, 0.16);
+  --bg-input: #1e1e1e;
+  --bg-statusbar: #1e1e1e;
+
+  --border-subtle: #3c3c3c;
+  --border-strong: #555555;
+  --text-primary: #f3f2f1;
+  --text-secondary: #c8c6c4;
+  --text-muted: #9a9896;
+  --shadow-page: 0 4px 20px rgba(0, 0, 0, 0.55);
+  --shadow-popover: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+[data-app="word"] {
+  --accent-current: var(--accent-word);
+  --accent-current-hover: var(--accent-word-hover);
+  --accent-current-soft: var(--accent-word-soft);
+  --bg-titlebar: #185abd;
+}
+
+[data-app="excel"] {
+  --accent-current: var(--accent-excel);
+  --accent-current-hover: var(--accent-excel-hover);
+  --accent-current-soft: var(--accent-excel-soft);
+  --bg-titlebar: #107c41;
+}
+
+[data-app="powerpoint"] {
+  --accent-current: var(--accent-ppt);
+  --accent-current-hover: var(--accent-ppt-hover);
+  --accent-current-soft: var(--accent-ppt-soft);
+  --bg-titlebar: #b7472a;
+}
+
+[data-app="hub"] {
+  --accent-current: var(--accent-hub);
+  --accent-current-hover: #1e3f73;
+  --accent-current-soft: #e8f0fe;
+  --bg-titlebar: #1f2937;
+}
+
+[data-theme="dark"][data-app="word"] { --bg-titlebar: #123e82; }
+[data-theme="dark"][data-app="excel"] { --bg-titlebar: #0c592f; }
+[data-theme="dark"][data-app="powerpoint"] { --bg-titlebar: #8d331b; }
+[data-theme="dark"][data-app="hub"] { --bg-titlebar: #141416; }
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==================== APP SHELL ==================== */
+
+.office-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+}
+
+/* macOS Office Titlebar */
+.mac-titlebar {
+  height: 40px;
+  background: var(--bg-titlebar);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  user-select: none;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.mac-titlebar.native-mac-inset {
+  padding-left: 78px;
+}
+
+.mac-titlebar-left,
+.mac-titlebar-center,
+.mac-titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.mac-traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 8px;
+}
+
+.traffic-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+}
+.traffic-dot.red { background: #ff5f56; }
+.traffic-dot.yellow { background: #ffbd2e; }
+.traffic-dot.green { background: #27c93f; }
+
+.qat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+.qat-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.qat-btn:active {
+  background: rgba(255, 255, 255, 0.24);
+}
+.qat-btn.active {
+  background: rgba(255, 255, 255, 0.24);
+  font-weight: 600;
+}
+
+.qat-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.24);
+  margin: 0 2px;
+}
+
+.title-doc-input {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 3px 10px;
+  text-align: center;
+  min-width: 180px;
+  max-width: 340px;
+  outline: none;
+  transition: all 0.15s;
+}
+.title-doc-input:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.title-doc-input:focus {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.dirty-badge {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 7px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+/* App Switcher Pill in Titlebar */
+.app-switcher-pill {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 2px;
+  border-radius: 7px;
+  gap: 2px;
+}
+.app-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.app-pill-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+.app-pill-btn.active {
+  background: rgba(255, 255, 255, 0.96);
+  color: #1f1f1f;
+  font-weight: 600;
+}
+
+/* Document Tabs Strip */
+.doc-tabs-bar {
+  height: 30px;
+  background: var(--bg-ribbon-tabs);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-end;
+  padding: 0 10px;
+  gap: 4px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.doc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 210px;
+  white-space: nowrap;
+  user-select: none;
+}
+.doc-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.doc-tab.active {
+  background: var(--bg-ribbon);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.doc-tab-badge {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.doc-tab-badge.word { background: var(--accent-word); }
+.doc-tab-badge.excel { background: var(--accent-excel); }
+.doc-tab-badge.powerpoint { background: var(--accent-ppt); }
+
+.doc-tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doc-tab-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.doc-tab-close:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+/* ==================== FLUENT RIBBON UI ==================== */
+
+.office-ribbon {
+  background: var(--bg-ribbon);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.ribbon-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 12px 0;
+  background: var(--bg-ribbon-tabs);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ribbon-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 6px 13px 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 5px 5px 0 0;
+  transition: color 0.12s, background 0.12s;
+}
+.ribbon-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+.ribbon-tab.active {
+  color: var(--accent-current);
+  font-weight: 600;
+  background: var(--bg-ribbon);
+}
+.ribbon-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent-current);
+}
+
+.ribbon-body {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 6px 10px 4px;
+  min-height: 76px;
+  overflow-x: auto;
+}
+
+.ribbon-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-right: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.ribbon-group:last-child {
+  border-right: none;
+}
+
+.ribbon-group-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.ribbon-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ribbon-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ribbon-group-label {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+}
+
+.ribbon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s, border-color 0.1s;
+}
+.ribbon-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-subtle);
+}
+.ribbon-btn.active {
+  background: var(--accent-current-soft);
+  color: var(--accent-current);
+  border-color: var(--accent-current);
+}
+[data-theme="dark"] .ribbon-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ribbon-btn-lg {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 52px;
+  min-width: 48px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ribbon-btn-lg:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-subtle);
+}
+.ribbon-btn-lg.active {
+  background: var(--accent-current-soft);
+  color: var(--accent-current);
+  border-color: var(--accent-current);
+}
+[data-theme="dark"] .ribbon-btn-lg.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.ribbon-select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+.ribbon-select:focus {
+  border-color: var(--accent-current);
+}
+
+/* Popover / Color Picker */
+.popover-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.office-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 200;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: var(--shadow-popover);
+  padding: 10px;
+  min-width: 210px;
+}
+
+.color-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 18px);
+  gap: 3px;
+  margin-top: 5px;
+}
+.color-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  padding: 0;
+}
+.color-swatch:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 1.5px var(--accent-current);
+}
+
+/* ==================== STATUS BAR ==================== */
+
+.office-statusbar {
+  height: 26px;
+  background: var(--bg-statusbar);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.statusbar-left,
+.statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.zoom-slider {
+  width: 90px;
+  accent-color: var(--accent-current);
+  cursor: pointer;
+}
+
+/* ==================== START HUB (OFFICE FOR MAC GALLERY) ==================== */
+
+.hub-container {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg-surface-alt);
+}
+
+.hub-sidebar {
+  width: 210px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hub-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 6px;
+}
+
+.hub-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #185abd 0%, #107c41 52%, #c43e1c 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 3px 10px rgba(24, 90, 189, 0.25);
+}
+
+.hub-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+.hub-nav-btn:hover {
+  background: var(--bg-hover);
+}
+.hub-nav-btn.active {
+  background: var(--accent-word-soft);
+  color: var(--accent-word);
+  font-weight: 600;
+}
+[data-theme="dark"] .hub-nav-btn.active {
+  background: rgba(24, 90, 189, 0.28);
+  color: #8ab4f8;
+}
+
+.hub-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 36px 44px;
+}
+
+.hub-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.hub-app-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+}
+.hub-app-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.hub-app-card.word:hover { border-color: var(--accent-word); }
+.hub-app-card.excel:hover { border-color: var(--accent-excel); }
+.hub-app-card.powerpoint:hover { border-color: var(--accent-ppt); }
+
+.hub-app-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.hub-app-badge.word { background: linear-gradient(145deg, #2b7cd3, #185abd); }
+.hub-app-badge.excel { background: linear-gradient(145deg, #21a366, #107c41); }
+.hub-app-badge.powerpoint { background: linear-gradient(145deg, #e05a33, #b7472a); }
+
+.hub-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hub-template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.hub-template-card {
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+}
+.hub-template-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+  border-color: var(--accent-word);
+}
+.hub-template-thumb {
+  height: 108px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hub-template-meta {
+  padding: 10px 12px;
+}
+
+/* ==================== WORD WORKSPACE ==================== */
+
+.word-workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.word-nav-pane {
+  width: 220px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  padding: 12px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.word-viewport {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 48px;
+}
+
+.word-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  user-select: none;
+}
+
+.word-page-sheet {
+  background: #ffffff;
+  color: #111111;
+  box-shadow: var(--shadow-page);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform-origin: top center;
+  transition: width 0.15s, min-height 0.15s;
+}
+
+.word-page-header,
+.word-page-footer {
+  font-size: 10pt;
+  color: #6b7280;
+  border-bottom: 1px dashed transparent;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.word-page-footer {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 10px;
+  padding-bottom: 0;
+  border-bottom: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* TipTap ProseMirror Word Formatting Fidelity */
+.word-editor-content {
+  flex: 1;
+  font-family: var(--font-doc);
+  font-size: 11pt;
+  line-height: 1.55;
+  color: #111827;
+}
+.word-editor-content .ProseMirror {
+  outline: none;
+  min-height: 600px;
+}
+.word-editor-content .ProseMirror p {
+  margin: 0 0 8pt;
+}
+.word-editor-content .ProseMirror h1 {
+  font-size: 22pt;
+  font-weight: 700;
+  color: #185abd;
+  margin: 14pt 0 8pt;
+  line-height: 1.25;
+}
+.word-editor-content .ProseMirror h2 {
+  font-size: 16pt;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 12pt 0 6pt;
+  line-height: 1.3;
+}
+.word-editor-content .ProseMirror h3 {
+  font-size: 13pt;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 10pt 0 4pt;
+}
+.word-editor-content .ProseMirror blockquote {
+  border-left: 3.5px solid #185abd;
+  margin: 8pt 0;
+  padding: 4pt 12pt;
+  background: #f8fafc;
+  color: #374151;
+}
+.word-editor-content .ProseMirror ul,
+.word-editor-content .ProseMirror ol {
+  padding-left: 22pt;
+  margin: 4pt 0 8pt;
+}
+.word-editor-content .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10pt 0;
+  table-layout: fixed;
+}
+.word-editor-content .ProseMirror th,
+.word-editor-content .ProseMirror td {
+  border: 1px solid #9ca3af;
+  padding: 6pt 8pt;
+  vertical-align: top;
+  position: relative;
+}
+.word-editor-content .ProseMirror th {
+  background: #e8f0fe;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+.word-editor-content .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.word-editor-content .ProseMirror hr {
+  border: none;
+  border-top: 1.5px solid #d1d5db;
+  margin: 14pt 0;
+}
+
+/* ==================== EXCEL WORKSPACE ==================== */
+
+.excel-formula-bar {
+  height: 30px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.excel-name-box {
+  width: 78px;
+  height: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg-input);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+.excel-fx-label {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0 6px;
+  font-size: 13px;
+  user-select: none;
+}
+
+.excel-formula-input {
+  flex: 1;
+  height: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg-input);
+  padding: 0 8px;
+  font-size: 12.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  outline: none;
+}
+.excel-formula-input:focus {
+  border-color: var(--accent-excel);
+}
+
+.excel-grid-container {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background: #ffffff;
+  color: #111111;
+}
+
+.excel-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  user-select: none;
+}
+
+.excel-corner-th {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 44px;
+  height: 24px;
+  background: #f3f2f1;
+  border-right: 1px solid #c8c6c4;
+  border-bottom: 1px solid #c8c6c4;
+}
+
+.excel-col-th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 24px;
+  background: #f3f2f1;
+  border-right: 1px solid #d1d5db;
+  border-bottom: 1px solid #c8c6c4;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4b5563;
+  text-align: center;
+  padding: 0;
+}
+.excel-col-th.selected {
+  background: #d3f0e0;
+  color: #107c41;
+  border-bottom: 2px solid #107c41;
+}
+
+.excel-row-th {
+  position: sticky;
+  left: 0;
+  z-index: 15;
+  width: 44px;
+  background: #f3f2f1;
+  border-right: 1px solid #c8c6c4;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4b5563;
+  text-align: center;
+  padding: 0;
+}
+.excel-row-th.selected {
+  background: #d3f0e0;
+  color: #107c41;
+  border-right: 2px solid #107c41;
+}
+
+.excel-cell {
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+  cursor: cell;
+  font-size: 11pt;
+  background: #ffffff;
+}
+.excel-cell.no-gridlines {
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+.excel-cell.in-selection {
+  background-color: rgba(16, 124, 65, 0.1) !important;
+}
+.excel-cell.active-cell {
+  outline: 2px solid #107c41;
+  outline-offset: -2px;
+  z-index: 10;
+}
+
+.excel-cell-editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #107c41;
+  padding: 0 4px;
+  outline: none;
+  background: #ffffff;
+  color: #111111;
+  font-size: inherit;
+  font-family: inherit;
+  z-index: 12;
+}
+
+.excel-col-resizer {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 5px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 25;
+}
+.excel-col-resizer:hover {
+  background: #107c41;
+}
+
+.excel-row-resizer {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 5px;
+  cursor: row-resize;
+  z-index: 25;
+}
+.excel-row-resizer:hover {
+  background: #107c41;
+}
+
+.excel-sheet-tabs {
+  height: 30px;
+  background: var(--bg-ribbon-tabs);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.excel-sheet-tab {
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.excel-sheet-tab:hover {
+  background: var(--bg-hover);
+}
+.excel-sheet-tab.active {
+  background: var(--bg-surface);
+  color: var(--accent-excel);
+  font-weight: 700;
+  border-color: var(--border-subtle);
+  border-bottom: 2.5px solid var(--accent-excel);
+}
+
+/* ==================== POWERPOINT WORKSPACE ==================== */
+
+.ppt-workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.ppt-sorter-rail {
+  width: 210px;
+  background: var(--bg-surface-alt);
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ppt-thumb-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+.ppt-thumb-num {
+  width: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: right;
+  padding-top: 4px;
+}
+.ppt-thumb-frame {
+  flex: 1;
+  aspect-ratio: 16 / 9;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 2px solid var(--border-subtle);
+  background: #fff;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.ppt-thumb-item.active .ppt-thumb-frame {
+  border-color: var(--accent-ppt);
+  box-shadow: 0 0 0 2px rgba(196, 62, 28, 0.25);
+}
+
+.ppt-center-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ppt-stage-viewport {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.ppt-notes-pane {
+  height: 82px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.ppt-notes-textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.ppt-inspector {
+  width: 240px;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  padding: 12px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.ppt-resize-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border: 1.5px solid #c43e1c;
+  border-radius: 50%;
+  z-index: 40;
+}
+
+/* Slideshow Fullscreen Overlay */
+.ppt-slideshow-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+@keyframes slideFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slidePushIn {
+  from { transform: translateX(80px); opacity: 0.2; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideWipeIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes slideZoomIn {
+  from { transform: scale(0.86); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.trans-fade { animation: slideFadeIn 0.45s ease; }
+.trans-push { animation: slidePushIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.trans-wipe { animation: slideWipeIn 0.45s ease; }
+.trans-zoom { animation: slideZoomIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Toast Notification */
+.office-toast {
+  position: fixed;
+  bottom: 40px;
+  right: 22px;
+  z-index: 900;
+  background: #201f1e;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================== PRINT / PDF EXPORT FIDELITY ==================== */
+@media print {
+  .mac-titlebar,
+  .doc-tabs-bar,
+  .office-ribbon,
+  .office-statusbar,
+  .word-nav-pane,
+  .word-ruler,
+  .excel-formula-bar,
+  .excel-sheet-tabs,
+  .ppt-sorter-rail,
+  .ppt-notes-pane,
+  .ppt-inspector,
+  .office-toast {
+    display: none !important;
+  }
+  html, body, #root, .office-shell, .word-workspace, .word-viewport {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .word-page-sheet {
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+}

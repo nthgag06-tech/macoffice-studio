@@ -1,0 +1,74 @@
+appId: com.macoffice.studio
+productName: MacOffice Studio
+copyright: Copyright © 2026 MacOffice Studio
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+mac:
+  category: public.app-category.productivity
+  icon: build/icon.png
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  darkModeSupport: true
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  extendInfo:
+    NSHighResolutionCapable: true
+    CFBundleDocumentTypes:
+      - CFBundleTypeName: Microsoft Word Document
+        CFBundleTypeRole: Editor
+        LSHandlerRank: Alternate
+        CFBundleTypeExtensions:
+          - docx
+      - CFBundleTypeName: Microsoft Excel Workbook
+        CFBundleTypeRole: Editor
+        LSHandlerRank: Alternate
+        CFBundleTypeExtensions:
+          - xlsx
+      - CFBundleTypeName: Microsoft PowerPoint Presentation
+        CFBundleTypeRole: Editor
+        LSHandlerRank: Alternate
+        CFBundleTypeExtensions:
+          - pptx
+dmg:
+  title: "${productName} ${version}"
+  window:
+    width: 600
+    height: 400
+  contents:
+    - x: 160
+      y: 200
+      type: file
+    - x: 440
+      y: 200
+      type: link
+      path: /Applications
+fileAssociations:
+  - ext: docx
+    name: Word Document
+    description: Microsoft Word 文件 (.docx)
+    role: Editor
+  - ext: xlsx
+    name: Excel Workbook
+    description: Microsoft Excel 活頁簿 (.xlsx)
+    role: Editor
+  - ext: pptx
+    name: PowerPoint Presentation
+    description: Microsoft PowerPoint 簡報 (.pptx)
+    role: Editor
+win:
+  target:
+    - nsis
+    - portable
